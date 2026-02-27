@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="card">
+    <div class="row">
+        <h2>Inscripciones</h2>
+        <a class="btn" href="{{ url_for('nueva_inscripcion') }}">Anadir inscripcion</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>ID Alumno</th><th>ID Excursion</th><th>Fecha</th><th>Estado pago</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for i in inscripciones %}
+            <tr>
+                <td>{{ i.id_inscripcion }}</td>
+                <td>{{ i.id_alumno }}</td>
+                <td>{{ i.id_excursion }}</td>
+                <td>{{ i.fecha_inscripcion }}</td>
+                <td>{{ i.estado_pago }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">No hay inscripciones registradas.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+

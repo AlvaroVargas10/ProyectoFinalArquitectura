@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="card">
+    <div class="row">
+        <h2>Pagos</h2>
+        <a class="btn" href="{{ url_for('nuevo_pago') }}">Registrar pago</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>ID Inscripcion</th><th>Fecha pago</th><th>Importe</th><th>Metodo</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in pagos %}
+            <tr>
+                <td>{{ p.id_pago }}</td>
+                <td>{{ p.id_inscripcion }}</td>
+                <td>{{ p.fecha_pago }}</td>
+                <td>{{ p.importe }}</td>
+                <td>{{ p.metodo_pago }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">No hay pagos registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+

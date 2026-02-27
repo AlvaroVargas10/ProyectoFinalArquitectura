@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion de Excursiones</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <h1>Gestion de Excursiones Escolares</h1>
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('listar_alumnos') }}">Alumnos</a>
+            <a href="{{ url_for('listar_excursiones') }}">Excursiones</a>
+            <a href="{{ url_for('listar_inscripciones') }}">Inscripciones</a>
+            <a href="{{ url_for('listar_pagos') }}">Pagos</a>
+            {% if session.get('usuario') %}
+                <a href="{{ url_for('logout') }}">Logout ({{ session.get('usuario') }})</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="card">
+    <div class="row">
+        <h2>Alumnos</h2>
+        <a class="btn" href="{{ url_for('nuevo_alumno') }}">Anadir alumno</a>
+    </div>
+    <!-- formulario de búsqueda rápida (US08) -->
+    <form method="get" action="{{ url_for('listar_alumnos') }}" class="search-form">
+        <input type="text" name="q" placeholder="Buscar alumne" value="{{ request.args.get('q','') }}" />
+        <button type="submit">Buscar</button>
+        {% if request.args.get('q') %}
+        <a class="btn secondary" href="{{ url_for('listar_alumnos') }}">Limpiar</a>
+        {% endif %}
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Nombre</th><th>Apellidos</th><th>DNI</th><th>Curso</th><th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for a in alumnos %}
+            <tr>
+                <td>{{ a.id_alumno }}</td>
+                <td>{{ a.nombre }}</td>
+                <td>{{ a.apellidos }}</td>
+                <td>{{ a.dni }}</td>
+                <td>{{ a.curso }}</td>
+                <td>{{ a.email }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">No hay alumnos registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+

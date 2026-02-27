@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="card">
+    <h2>Nuevo pago</h2>
+    {% if mensaje %}<p class="msg error">{{ mensaje }}</p>{% endif %}
+    <form method="post" class="form-grid">
+        {{ form.hidden_tag() }}
+        <label>{{ form.id_inscripcion.label }} {{ form.id_inscripcion() }}</label>
+        <label>{{ form.fecha_pago.label }} {{ form.fecha_pago() }}</label>
+        <label>{{ form.importe.label }} {{ form.importe() }}</label>
+        <label>{{ form.metodo_pago.label }} {{ form.metodo_pago() }}</label>
+        {{ form.enviar(class_="btn") }}
+    </form>
+</section>
+{% endblock %}
+

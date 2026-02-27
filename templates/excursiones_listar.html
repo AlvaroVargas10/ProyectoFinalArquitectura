@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="card">
+    <div class="row">
+        <h2>Excursiones</h2>
+        <a class="btn" href="{{ url_for('nueva_excursion') }}">Anadir excursion</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Nombre</th><th>Destino</th><th>Inicio</th><th>Fin</th><th>Precio</th><th>Plazas</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for e in excursiones %}
+            <tr>
+                <td>{{ e.id_excursion }}</td>
+                <td>{{ e.nombre }}</td>
+                <td>{{ e.destino }}</td>
+                <td>{{ e.fecha_inicio }}</td>
+                <td>{{ e.fecha_fin }}</td>
+                <td>{{ e.precio }}</td>
+                <td>{{ e.plazas_disponibles }}/{{ e.plazas_totales }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">No hay excursiones registradas.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+

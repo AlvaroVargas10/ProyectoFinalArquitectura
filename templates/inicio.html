@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="card">
+    <h2>Panel principal</h2>
+    <p>Aplicacion para gestionar alumnos, excursiones, inscripciones y pagos.</p>
+    <div class="grid">
+        <a class="btn" href="{{ url_for('nuevo_alumno') }}">Nuevo alumno</a>
+        <a class="btn" href="{{ url_for('listar_alumnos') }}">Ver alumnos</a>
+        <a class="btn" href="{{ url_for('nueva_excursion') }}">Nueva excursion</a>
+        <a class="btn" href="{{ url_for('nueva_inscripcion') }}">Nueva inscripcion</a>
+        <a class="btn" href="{{ url_for('nuevo_pago') }}">Nuevo pago</a>
+    </div>
+</section>
+{% endblock %}
+
